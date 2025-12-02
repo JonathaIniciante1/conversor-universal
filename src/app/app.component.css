@@ -1,0 +1,137 @@
+:host {
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  color: white;
+}
+
+.container {
+  width: 90%;
+  max-width: 800px;
+  text-align: center;
+}
+
+/* MENU SUPERIOR */
+.menu-abas {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.menu-abas button {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  font-size: 1.5rem;
+  padding: 15px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 60px;
+  height: 60px;
+}
+
+.menu-abas button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+.menu-abas button.ativa {
+  background: #ff9f43;
+  box-shadow: 0 0 15px #ff9f43;
+  transform: scale(1.1);
+}
+
+.titulo-aba {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ff9f43;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+/* CARD PRINCIPAL */
+.card {
+  background: white;
+  color: #333;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.area-conversao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.grupo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 200px;
+}
+
+label {
+  font-weight: bold;
+  color: #555;
+  text-align: left;
+}
+
+/* Inputs e Selects */
+input, select {
+  padding: 15px;
+  font-size: 1.1rem;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+input:focus, select:focus {
+  border-color: #2a5298;
+}
+
+.resultado-input {
+  background-color: #f0f0f0;
+  color: #333;
+  font-weight: bold;
+}
+
+.seta {
+  font-size: 2rem;
+  color: #2a5298;
+}
+
+/* RESULTADO TEXTO */
+.resultado-final {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px dashed #ddd;
+  font-size: 1.3rem;
+  color: #555;
+}
+
+.resultado-final strong {
+  color: #2a5298;
+  font-size: 1.8rem;
+}
+
+/* Animação */
+.fade-in { animation: surgir 0.5s ease; }
+@keyframes surgir { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Responsividade para celular */
+@media (max-width: 600px) {
+  .area-conversao { flex-direction: column; }
+  .seta { transform: rotate(90deg); margin: 10px 0; }
+}

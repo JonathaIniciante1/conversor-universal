@@ -1,0 +1,96 @@
+<main class="container">
+
+  <header>
+    <h1>Super Conversor</h1>
+    
+    <div class="menu-abas">
+      <button (click)="trocarAba('comprimento')" [class.ativa]="abaAtual === 'comprimento'" title="Comprimento">📏</button>
+      <button (click)="trocarAba('peso')" [class.ativa]="abaAtual === 'peso'" title="Peso">⚖️</button>
+      <button (click)="trocarAba('temperatura')" [class.ativa]="abaAtual === 'temperatura'" title="Temperatura">🌡️</button>
+      <button (click)="trocarAba('velocidade')" [class.ativa]="abaAtual === 'velocidade'" title="Velocidade">🚀</button>
+      <button (click)="trocarAba('tempo')" [class.ativa]="abaAtual === 'tempo'" title="Tempo">⏱️</button>
+      <button (click)="trocarAba('culinaria')" [class.ativa]="abaAtual === 'culinaria'" title="Culinária">🧁</button>
+      <button (click)="trocarAba('combustivel')" [class.ativa]="abaAtual === 'combustivel'" title="Combustível">⛽</button>
+      <button (click)="trocarAba('armazenamento')" [class.ativa]="abaAtual === 'armazenamento'" title="Dados">💾</button>
+      <button (click)="trocarAba('area')" [class.ativa]="abaAtual === 'area'" title="Área">🗺️</button>
+      <button (click)="trocarAba('diversao')" [class.ativa]="abaAtual === 'diversao'" title="Geek Mode" style="border-color: #f1c40f; color: #f1c40f;">🎮</button>
+    </div>
+    
+    <p class="titulo-aba">{{ abaAtual | titlecase }}</p>
+  </header>
+
+  <!-- ABAS NORMAIS -->
+  @if (abaAtual !== 'diversao') {
+    <div class="card fade-in">
+      <div class="area-conversao">
+        <div class="grupo">
+          <label>De:</label>
+          <input type="number" [(ngModel)]="valorEntrada" (input)="converter()">
+          <select [(ngModel)]="unidadeOrigem" (change)="converter()">
+            @if(abaAtual === 'comprimento') { @for(u of listaComprimento; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'peso') { @for(u of listaPeso; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'temperatura') { @for(u of listaTemperatura; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'velocidade') { @for(u of listaVelocidade; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'tempo') { @for(u of listaTempo; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'culinaria') { @for(u of listaCulinaria; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'combustivel') { @for(u of listaCombustivel; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'armazenamento') { @for(u of listaArmazenamento; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'area') { @for(u of listaArea; track u) { <option [value]="u">{{u}}</option> } }
+          </select>
+        </div>
+        <div class="seta">➡️</div>
+        <div class="grupo">
+          <label>Para:</label>
+          <input type="number" [value]="resultado | number:'1.2-4'" readonly class="resultado-input">
+          <select [(ngModel)]="unidadeDestino" (change)="converter()">
+            @if(abaAtual === 'comprimento') { @for(u of listaComprimento; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'peso') { @for(u of listaPeso; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'temperatura') { @for(u of listaTemperatura; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'velocidade') { @for(u of listaVelocidade; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'tempo') { @for(u of listaTempo; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'culinaria') { @for(u of listaCulinaria; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'combustivel') { @for(u of listaCombustivel; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'armazenamento') { @for(u of listaArmazenamento; track u) { <option [value]="u">{{u}}</option> } }
+            @if(abaAtual === 'area') { @for(u of listaArea; track u) { <option [value]="u">{{u}}</option> } }
+          </select>
+        </div>
+      </div>
+      <div class="resultado-final">
+        {{ valorEntrada }} {{ unidadeOrigem }} = <strong>{{ resultado | number:'1.2-4' }} {{ unidadeDestino }}</strong>
+      </div>
+    </div>
+  }
+
+  <!-- ABA DIVERSÃO 🎮 -->
+  @if (abaAtual === 'diversao') {
+    <div class="card fade-in" style="border: 2px solid #f1c40f;">
+      <h2>Scanner de Poder ⚡</h2>
+      
+      <div class="grupo-geek">
+        <label>Seu Nome de Guerreiro:</label>
+        <input type="text" [(ngModel)]="nomeGeek" (input)="calcularPoderGeek()" placeholder="Digite seu nome...">
+      </div>
+
+      <div class="grupo-geek">
+        <label>Nível de Energia (Slider): {{ nivelEnergia }}</label>
+        <input type="range" min="1" max="100" [(ngModel)]="nivelEnergia" (input)="calcularPoderGeek()">
+      </div>
+
+      <div class="grupo-geek">
+        <label>Universo:</label>
+        <select [(ngModel)]="unidadeGeek" (change)="calcularPoderGeek()">
+          @for(u of listaGeek; track u) { <option [value]="u">{{u}}</option> }
+        </select>
+      </div>
+
+      <div class="resultado-geek" [style.color]="corResultado">
+        {{ resultadoGeek }}
+        
+        <!-- AQUI ESTÁ A NOVIDADE: O TEXTO DE COMPARAÇÃO -->
+        <p class="comparacao-personagem">{{ comparacaoGeek }}</p>
+      
+      </div>
+    </div>
+  }
+
+</main>
